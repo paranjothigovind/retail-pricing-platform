@@ -1,0 +1,28 @@
+# Local "production-like" stack: PostgreSQL 16 + the app container.
+#   docker compose up --build    ->  http://localhost:3000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pricing
+      POSTGRES_USER: pricing
+      POSTGRES_PASSWORD: pricing # local only; production uses a secrets manager
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pricing -d pricing"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URL: postgresql://pricing:pricing@db:5432/pricing
+      CORS_ORIGINS: http://localhost:3000
+      LOG_LEVEL: info
+    ports: ["3000:3000"]
+
+volumes:
+  pgdata:

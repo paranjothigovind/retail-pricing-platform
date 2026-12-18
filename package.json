@@ -1,0 +1,21 @@
+{
+  "name": "pricing-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Retail pricing feed ingestion and maintenance SPA",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace server & npm run dev --workspace web",
+    "build": "npm run build --workspace web && npm run build --workspace server",
+    "start": "WEB_DIST_DIR=../web/dist npm run start --workspace server",
+    "test": "npm run test --workspace server",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace web",
+    "sample:generate": "node scripts/generate-csv.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

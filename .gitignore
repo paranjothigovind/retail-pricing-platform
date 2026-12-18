@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.pglite/
+.env
+*.log
+coverage/
+sample-data/generated-feed.csv
+sample-data/large-feed.csv
